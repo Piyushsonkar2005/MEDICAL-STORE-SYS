@@ -124,7 +124,7 @@ git push -u origin main
    ```
 
 ### Option B: Vercel (Frontend + Serverless API)
-1. Import this repository into Vercel with the repository root as the project root. The checked-in `vercel.json` configures the frontend build, static output, API function, and SPA routing.
+1. Import this repository into Vercel and set **Root Directory** to the repository root (`.`), not `frontend/` or `backend/`. Select **Other** as the Framework Preset. The checked-in `vercel.json` configures the frontend build, static output, API function, and SPA routing.
 2. Add these environment variables in **Project Settings → Environment Variables**:
    - `DB_MODE=mongodb`
    - `MONGO_URI=<your-mongodb-atlas-uri>`
@@ -138,6 +138,8 @@ git push -u origin main
 Vercel functions are stateless: the local JSON store and local uploads are temporary, so the Vercel API requires MongoDB and Cloudinary for persistent data. Uploads are capped at 3 MB on Vercel to stay below its default 4.5 MB function request limit. Vercel Hobby includes function usage within its quotas; MongoDB and Cloudinary have separate plans and limits.
 
 Vercel Hobby is limited to personal, non-commercial use. This pharmacy app handles prescription and customer health data; use demo data only unless your deployment plan and data handling have been reviewed. Vercel's terms require written approval before hosting HIPAA-protected health information.
+
+If the build reports `Missing script: install:all`, verify the Vercel Root Directory is the repository root and redeploy the latest commit; the `install:all` script is defined in the root `package.json`. The npm `Unknown env config "cache-dir"` warning is unrelated to the build command; remove any custom `NPM_CONFIG_CACHE_DIR` / `cache-dir` setting from the Vercel project environment if present. It is not configured in this repository.
 
 ### Rollback Procedure
 - Revert to the previous release tag or commit (`git checkout <previous-tag>`) and re-run `npm run build:frontend && npm run start:backend`.
