@@ -4,7 +4,7 @@ const dotenv = require('dotenv');
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
-const isNetlify = process.env.NETLIFY === 'true';
+const isVercel = process.env.VERCEL === '1';
 
 const env = {
   PORT: Number(process.env.PORT) || 5000,
@@ -29,8 +29,8 @@ const env = {
   SMTP_USER: process.env.SMTP_USER || '',
   SMTP_PASS: process.env.SMTP_PASS || '',
   SMTP_FROM: process.env.SMTP_FROM || 'MedCare Pharmacy <no-reply@medcare.in>',
-  DATA_DIR: isNetlify ? '/tmp/medcare-data' : path.resolve(__dirname, '../data'),
-  UPLOADS_DIR: isNetlify ? '/tmp/medcare-uploads' : path.resolve(__dirname, '../uploads'),
+  DATA_DIR: isVercel ? '/tmp/medcare-data' : path.resolve(__dirname, '../data'),
+  UPLOADS_DIR: isVercel ? '/tmp/medcare-uploads' : path.resolve(__dirname, '../uploads'),
 };
 
 module.exports = env;

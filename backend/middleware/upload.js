@@ -50,8 +50,8 @@ function createUploader({ folder = 'medicines', allowPdf = false, maxSizeMb = 5 
 }
 
 module.exports = {
-  uploadMedicineImage: createUploader({ folder: 'medicines', allowPdf: false, maxSizeMb: 5 }),
-  uploadCategoryImage: createUploader({ folder: 'categories', allowPdf: false, maxSizeMb: 5 }),
-  uploadPrescriptionFile: createUploader({ folder: 'prescriptions', allowPdf: true, maxSizeMb: 10 }),
-  uploadStoreLogo: createUploader({ folder: 'store', allowPdf: false, maxSizeMb: 5 }),
+  uploadMedicineImage: createUploader({ folder: 'medicines', allowPdf: false, maxSizeMb: process.env.VERCEL === '1' ? 3 : 5 }),
+  uploadCategoryImage: createUploader({ folder: 'categories', allowPdf: false, maxSizeMb: process.env.VERCEL === '1' ? 3 : 5 }),
+  uploadPrescriptionFile: createUploader({ folder: 'prescriptions', allowPdf: true, maxSizeMb: process.env.VERCEL === '1' ? 3 : 10 }),
+  uploadStoreLogo: createUploader({ folder: 'store', allowPdf: false, maxSizeMb: process.env.VERCEL === '1' ? 3 : 5 }),
 };

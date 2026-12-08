@@ -36,7 +36,13 @@ async function runTests() {
   await connectDB();
   await seedDefaultsIfEmpty();
 
-  const app = createApp();
+  let beforeRequestCalled = false;
+  const app = createApp({
+    beforeRequest: (_req, _res, next) => {
+      beforeRequestCalled = true;
+      next();
+    },
+  });
   const server = await new Promise((resolve) => {
     const s = http.createServer(app);
     s.listen(0, () => resolve(s));
@@ -50,6 +56,7 @@ async function runTests() {
     const health = await request(baseUrl, 'GET', '/health');
     assert.strictEqual(health.status, 200);
     assert.strictEqual(health.data.success, true);
+    assert.strictEqual(beforeRequestCalled, true);
     passed++;
 
     // 2. Unauthorized admin access blocked

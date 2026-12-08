@@ -29,8 +29,10 @@ const notificationRoutes = require('./routes/notificationRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
-function createApp() {
+function createApp({ beforeRequest } = {}) {
   const app = express();
+
+  if (beforeRequest) app.use(beforeRequest);
 
   app.use(
     helmet({
@@ -93,7 +95,7 @@ function createApp() {
 
   // Optional built frontend serving in production
   const distPath = path.resolve(__dirname, '../frontend/dist');
-  if (fs.existsSync(distPath)) {
+  if (process.env.VERCEL !== '1' && fs.existsSync(distPath)) {
     app.use(express.static(distPath));
     app.get(/^(?!\/api|\/uploads).*/, (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));

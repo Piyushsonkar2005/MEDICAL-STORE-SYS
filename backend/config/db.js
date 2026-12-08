@@ -9,10 +9,10 @@ async function connectDB() {
         serverSelectionTimeoutMS: 4000,
       });
       setActiveDbMode('mongodb');
-      console.log(`[DB] Connected to MongoDB at ${env.MONGO_URI}`);
+      console.log('[DB] Connected to MongoDB');
       return 'mongodb';
     } catch (err) {
-      if (process.env.NETLIFY === 'true') {
+      if (process.env.VERCEL === '1') {
         setActiveDbMode('mongodb');
         throw err;
       }
