@@ -1,1 +1,0 @@
-{"functions":[{"bundler":"esbuild","buildData":{"runtimeAPIVersion":1},"mainFile":"C:\\xampp\\htdocs\\Med Care\\backend\\netlify\\functions\\api.js","name":"api","priority":10,"path":"C:\\xampp\\htdocs\\Med Care\\.netlify\\functions\\api.zip","runtime":"js"}],"system":{"arch":"x64","platform":"win32"},"timestamp":1796722015228,"version":1}
