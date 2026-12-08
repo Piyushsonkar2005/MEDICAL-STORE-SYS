@@ -1,0 +1,15 @@
+{
+  "name": "medcare-medical-store-system",
+  "version": "1.0.0",
+  "description": "Production-ready Medical Store Management System (Customer E-Commerce + Admin Pharmacy Dashboard)",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "build:frontend": "npm --prefix frontend run build",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test"
+  }
+}

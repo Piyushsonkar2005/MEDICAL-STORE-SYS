@@ -1,0 +1,10 @@
+node_modules/
+**/node_modules/
+.env
+frontend/dist/
+backend/data/*.json
+backend/uploads/medicines/*
+backend/uploads/categories/*
+backend/uploads/prescriptions/*
+backend/uploads/store/*
+!.gitkeep
