@@ -9,6 +9,7 @@
     "dev:frontend": "npm --prefix frontend run dev",
     "start:backend": "npm --prefix backend start",
     "build:frontend": "npm --prefix frontend run build",
+    "netlify:build": "npm --prefix backend ci && npm --prefix frontend ci && npm --prefix frontend run build",
     "seed": "npm --prefix backend run seed",
     "test": "npm --prefix backend test"
   }

@@ -23,8 +23,12 @@ async function storeUploadedFile(file, folder = 'medicines') {
       });
       return res.secure_url;
     } catch (err) {
+      if (process.env.NETLIFY === 'true') throw err;
       console.warn('[Cloudinary] Upload failed, using local file URL:', err.message);
     }
+  }
+  if (process.env.NETLIFY === 'true') {
+    throw new Error('Cloudinary must be configured to persist uploaded files on Netlify.');
   }
   return `/uploads/${folder}/${file.filename}`;
 }

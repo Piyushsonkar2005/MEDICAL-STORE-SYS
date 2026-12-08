@@ -12,6 +12,10 @@ async function connectDB() {
       console.log(`[DB] Connected to MongoDB at ${env.MONGO_URI}`);
       return 'mongodb';
     } catch (err) {
+      if (process.env.NETLIFY === 'true') {
+        setActiveDbMode('mongodb');
+        throw err;
+      }
       console.warn(
         `[DB] MongoDB unavailable (${err.message}). Falling back to local JSON store in ${env.DATA_DIR}.`
       );

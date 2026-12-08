@@ -127,6 +127,20 @@ git push -u origin main
 1. Deploy `frontend/` with build command `npm run build` and output directory `dist`. Set `VITE_API_URL=https://api.<your-domain>/api`.
 2. Deploy `backend/` with start command `node server.js` and `CLIENT_URL=https://<your-frontend-domain>`.
 
+### Option C: Netlify (Frontend + Serverless API)
+1. Import this repository into Netlify with the repository root as the base directory. The checked-in `netlify.toml` configures the build, publish directory, API function, and SPA routing.
+2. Add these environment variables in **Site configuration → Environment variables**:
+   - `DB_MODE=mongodb`
+   - `MONGO_URI=<your-mongodb-atlas-uri>`
+   - `JWT_SECRET=<strong-random-secret-at-least-32-characters>`
+   - `ADMIN_PASSWORD=<unique-strong-admin-password>`
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` for persistent medicine, category, store, and prescription uploads
+   - `CLIENT_URL=https://<your-netlify-site-domain>`
+   - Configure payment and email credentials if those integrations are enabled.
+3. Trigger a deploy. Netlify builds `frontend/dist` and routes `/api/*` to the Express function. No separate API host is required.
+
+Netlify functions are stateless: the local JSON store and local uploads are temporary, so the Netlify API requires MongoDB and Cloudinary for persistent data. Prescription uploads are also subject to Netlify's function request-size limits.
+
 ### Rollback Procedure
 - Revert to the previous release tag or commit (`git checkout <previous-tag>`) and re-run `npm run build:frontend && npm run start:backend`.
 - Restore MongoDB snapshot or `backend/data/` backup prior to deployment.
